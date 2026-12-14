@@ -154,9 +154,9 @@ export function ListView({
                   >
                     <BranchGlyph branch={branch} size={12} />
                   </span>
-                  <h2 className="text-[12.5px] font-bold tracking-[-0.01em]">{BRANCHES[branch].label}</h2>
+                  <h2 className="whitespace-nowrap text-[12.5px] font-bold tracking-[-0.01em]">{BRANCHES[branch].label}</h2>
                   <span className="font-mono text-[10px] tabular text-stone-soft">{items.length}</span>
-                  <span className="truncate text-[11.5px] text-stone-soft">{BRANCHES[branch].blurb}</span>
+                  <span className="hidden truncate text-[11.5px] text-stone-soft sm:block">{BRANCHES[branch].blurb}</span>
                 </div>
                 <div className="space-y-1.5">
                   {items.map((app, index) => (

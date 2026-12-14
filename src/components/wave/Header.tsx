@@ -56,19 +56,19 @@ export function Header({
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-3 pt-3 sm:pt-4">
       <div className="floating-pill pointer-events-auto flex w-full max-w-[980px] items-center justify-between gap-2 rounded-full py-1.5 pl-3 pr-1.5 sm:pl-4">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <div className="flex min-w-0 shrink items-center gap-1.5 sm:gap-3">
           <Logo />
           <span className="hidden h-4 w-px bg-[rgba(0,0,0,0.09)] sm:block" />
           <div className="relative min-w-0" ref={ref}>
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
-              className="press flex min-w-0 items-center gap-1.5 rounded-full px-2 py-1 text-[12px] font-semibold text-[#3D3C37] hover:bg-[#F4F3EF]"
+              className="press flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full px-1.5 py-1 text-[12px] font-semibold text-[#3D3C37] hover:bg-[#F4F3EF] sm:px-2"
             >
-              <span className="font-mono text-[10.5px] tabular text-stone">
+              <span className="hidden font-mono text-[10.5px] tabular text-stone sm:inline">
                 Wave {String(wave.number).padStart(2, "0")}
               </span>
-              <span className="truncate">{wave.subject}</span>
+              <span className="max-w-[86px] truncate sm:max-w-none">{wave.subject}</span>
               <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.18 }}>
                 <Icons.ChevronDown size={13} strokeWidth={STROKE} absoluteStrokeWidth />
               </motion.span>
@@ -113,7 +113,7 @@ export function Header({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           <div className="flex items-center rounded-full bg-[#F2F1EE] p-[3px]">
             {(
               [

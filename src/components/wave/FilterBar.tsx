@@ -30,8 +30,8 @@ export function FilterBar({
 }) {
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-3 sm:pb-5">
-      <div className="floating-pill pointer-events-auto flex w-full max-w-[620px] items-center gap-1 rounded-full py-1.5 pl-1.5 pr-2">
-        <div className="flex flex-1 items-center gap-0.5 overflow-x-auto no-scrollbar">
+      <div className="floating-pill pointer-events-auto flex w-full max-w-[620px] flex-wrap items-center gap-1 rounded-[22px] px-1.5 py-1.5 sm:flex-nowrap sm:rounded-full sm:pr-2">
+        <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto no-scrollbar">
           {FILTERS.map((item) => (
             <button
               key={item.key}
@@ -54,13 +54,13 @@ export function FilterBar({
 
         <span className="hidden h-4 w-px bg-[rgba(0,0,0,0.08)] sm:block" />
 
-        <div className="flex items-center gap-1.5 rounded-full bg-[#F6F5F1] px-2.5 py-1.5">
+        <div className="order-last flex w-full items-center gap-1.5 rounded-full bg-[#F6F5F1] px-2.5 py-1.5 sm:order-none sm:w-auto">
           <Icons.Search size={12} strokeWidth={STROKE} absoluteStrokeWidth className="text-stone" />
           <input
             value={query}
             onChange={(event) => onQuery(event.target.value)}
             placeholder="Find a twist"
-            className="w-[92px] bg-transparent text-[12px] font-medium text-ink outline-none placeholder:text-stone-soft sm:w-[124px]"
+            className="min-w-0 flex-1 bg-transparent text-[12px] font-medium text-ink outline-none placeholder:text-stone-soft sm:w-[124px] sm:flex-none"
             aria-label="Search apps"
           />
           <AnimatePresence>
