@@ -1,0 +1,674 @@
+{
+  "somanystrangers": {
+    "status": "online",
+    "latencyMs": 74,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 74
+      }
+    ]
+  },
+  "halfandhalf": {
+    "status": "online",
+    "latencyMs": 137,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 137
+      }
+    ]
+  },
+  "twodrawers": {
+    "status": "online",
+    "latencyMs": 137,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 137
+      }
+    ]
+  },
+  "draw-together": {
+    "status": "online",
+    "latencyMs": 164,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 164
+      }
+    ]
+  },
+  "songforstranger": {
+    "status": "online",
+    "latencyMs": 177,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 177
+      }
+    ]
+  },
+  "chatarooni": {
+    "status": "online",
+    "latencyMs": 229,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 229
+      }
+    ]
+  },
+  "nextstranger": {
+    "status": "online",
+    "latencyMs": 55,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 55
+      }
+    ]
+  },
+  "twoartists": {
+    "status": "online",
+    "latencyMs": 196,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 196
+      }
+    ]
+  },
+  "debate": {
+    "status": "online",
+    "latencyMs": 202,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 202
+      }
+    ]
+  },
+  "hellostranger": {
+    "status": "online",
+    "latencyMs": 137,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 137
+      }
+    ]
+  },
+  "emoji2emoji": {
+    "status": "online",
+    "latencyMs": 216,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 216
+      }
+    ]
+  },
+  "strangif": {
+    "status": "online",
+    "latencyMs": 198,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 198
+      }
+    ]
+  },
+  "unsentchat": {
+    "status": "online",
+    "latencyMs": 223,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 223
+      }
+    ]
+  },
+  "stranger-printer": {
+    "status": "online",
+    "latencyMs": 54,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 54
+      }
+    ]
+  },
+  "talktostrangers": {
+    "status": "online",
+    "latencyMs": 124,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 124
+      }
+    ]
+  },
+  "whosaidthat": {
+    "status": "online",
+    "latencyMs": 244,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 244
+      }
+    ]
+  },
+  "twostrangerchat": {
+    "status": "online",
+    "latencyMs": 270,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 270
+      }
+    ]
+  },
+  "parolla": {
+    "status": "online",
+    "latencyMs": 480,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 480
+      }
+    ]
+  },
+  "trypitchroom": {
+    "status": "online",
+    "latencyMs": 79,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 79
+      }
+    ]
+  },
+  "hi-stranger": {
+    "status": "online",
+    "latencyMs": 182,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 182
+      }
+    ]
+  },
+  "tchatche": {
+    "status": "online",
+    "latencyMs": 136,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 136
+      }
+    ]
+  },
+  "wave-utc545": {
+    "status": "online",
+    "latencyMs": 169,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 169
+      }
+    ]
+  },
+  "pass-vikram": {
+    "status": "online",
+    "latencyMs": 196,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 196
+      }
+    ]
+  },
+  "isanyonethere": {
+    "status": "online",
+    "latencyMs": 235,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 235
+      }
+    ]
+  },
+  "punchoff": {
+    "status": "online",
+    "latencyMs": 638,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 638
+      }
+    ]
+  },
+  "tupreferes": {
+    "status": "online",
+    "latencyMs": 193,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 193
+      }
+    ]
+  },
+  "blackstrangers": {
+    "status": "online",
+    "latencyMs": 170,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 170
+      }
+    ]
+  },
+  "dad-chat": {
+    "status": "online",
+    "latencyMs": 213,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 213
+      }
+    ]
+  },
+  "findmypartner": {
+    "status": "online",
+    "latencyMs": 114,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 114
+      }
+    ]
+  },
+  "blinddate": {
+    "status": "offline",
+    "latencyMs": null,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": false,
+        "ms": null
+      }
+    ]
+  },
+  "trytinker": {
+    "status": "online",
+    "latencyMs": 112,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 112
+      }
+    ]
+  },
+  "your-soulmate": {
+    "status": "online",
+    "latencyMs": 56,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 56
+      }
+    ]
+  },
+  "fivestrangers": {
+    "status": "online",
+    "latencyMs": 506,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 506
+      }
+    ]
+  },
+  "duologue": {
+    "status": "online",
+    "latencyMs": 109,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 109
+      }
+    ]
+  },
+  "moots-chat": {
+    "status": "online",
+    "latencyMs": 422,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 422
+      }
+    ]
+  },
+  "threestrangers": {
+    "status": "online",
+    "latencyMs": 511,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 511
+      }
+    ]
+  },
+  "0megle": {
+    "status": "online",
+    "latencyMs": 203,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 203
+      }
+    ]
+  },
+  "random-talk": {
+    "status": "online",
+    "latencyMs": 76,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 76
+      }
+    ]
+  },
+  "strangr-talkly": {
+    "status": "online",
+    "latencyMs": 145,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 145
+      }
+    ]
+  },
+  "song4strangers": {
+    "status": "offline",
+    "latencyMs": null,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": false,
+        "ms": null
+      }
+    ]
+  },
+  "twostrangers-xyz": {
+    "status": "online",
+    "latencyMs": 350,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 350
+      }
+    ]
+  },
+  "heystrangers": {
+    "status": "online",
+    "latencyMs": 222,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 222
+      }
+    ]
+  },
+  "strangers-bangerpost": {
+    "status": "online",
+    "latencyMs": 108,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 108
+      }
+    ]
+  },
+  "hold-together": {
+    "status": "online",
+    "latencyMs": 1132,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 1132
+      }
+    ]
+  },
+  "meet-strangers": {
+    "status": "online",
+    "latencyMs": 127,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 127
+      }
+    ]
+  },
+  "twostrangers-net": {
+    "status": "online",
+    "latencyMs": 98,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 98
+      }
+    ]
+  },
+  "twostrangers-io": {
+    "status": "online",
+    "latencyMs": 87,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 87
+      }
+    ]
+  },
+  "twostrangers": {
+    "status": "online",
+    "latencyMs": 89,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 89
+      }
+    ]
+  },
+  "papotte": {
+    "status": "online",
+    "latencyMs": 991,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 991
+      }
+    ]
+  },
+  "twostrangers-org": {
+    "status": "online",
+    "latencyMs": 445,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 445
+      }
+    ]
+  },
+  "rightnow": {
+    "status": "online",
+    "latencyMs": 1019,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 1019
+      }
+    ]
+  },
+  "nookchat": {
+    "status": "online",
+    "latencyMs": 567,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 567
+      }
+    ]
+  },
+  "tworandoms": {
+    "status": "online",
+    "latencyMs": 813,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 813
+      }
+    ]
+  },
+  "two-strangers-org": {
+    "status": "online",
+    "latencyMs": 547,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 547
+      }
+    ]
+  },
+  "letmespeak": {
+    "status": "slow",
+    "latencyMs": 1903,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 1903
+      }
+    ]
+  },
+  "two-strangers-app": {
+    "status": "online",
+    "latencyMs": 696,
+    "lastCheckedAt": "2026-12-14T23:33:41.686Z",
+    "health": [
+      {
+        "at": "2026-12-14T23:33:41.686Z",
+        "ok": true,
+        "ms": 696
+      }
+    ]
+  }
+}

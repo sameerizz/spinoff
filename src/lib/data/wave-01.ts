@@ -1,4 +1,5 @@
-import type { AppEntry, Wave } from "@/lib/types";
+import type { AppEntry, HealthTick, LiveStatus, Wave } from "@/lib/types";
+import healthSnapshot from "./health-snapshot.json";
 
 /**
  * Wave #01: TwoStrangers.
@@ -673,6 +674,25 @@ const clones: Seed[] = [
   },
 ];
 
+type Snapshot = Record<
+  string,
+  { status: string; latencyMs: number | null; lastCheckedAt: string; health: HealthTick[] }
+>;
+
+const snapshot = healthSnapshot as Snapshot;
+
+/** The last real probe of each link, taken when this file was generated. */
+function liveState(id: string): Pick<AppEntry, "status" | "latencyMs" | "lastCheckedAt" | "health"> {
+  const entry = snapshot[id];
+  if (!entry) return { status: "unknown", latencyMs: null, lastCheckedAt: null, health: [] };
+  return {
+    status: entry.status as LiveStatus,
+    latencyMs: entry.latencyMs,
+    lastCheckedAt: entry.lastCheckedAt,
+    health: entry.health,
+  };
+}
+
 function toEntry(seed: Seed): AppEntry {
   return {
     id: seed.id,
@@ -686,10 +706,7 @@ function toEntry(seed: Seed): AppEntry {
     hoursAfter: hoursAfterLaunch(seed.launched),
     views: seed.views ?? null,
     vouches: seed.vouches ?? 0,
-    status: "unknown",
-    latencyMs: null,
-    lastCheckedAt: null,
-    health: [],
+    ...liveState(seed.id),
     sourceUrl: INDEX,
     notes: seed.notes,
   };
@@ -708,10 +725,7 @@ const original: AppEntry = {
   hoursAfter: null,
   views: 267_300_000,
   vouches: 0,
-  status: "unknown",
-  latencyMs: null,
-  lastCheckedAt: null,
-  health: [],
+  ...liveState("twostrangers"),
   sourceUrl: INDEX,
   notes:
     "Launched 4 December 2026. 267.3M views on the launch post, per the public index.",
