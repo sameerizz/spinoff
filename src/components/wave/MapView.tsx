@@ -250,9 +250,9 @@ function computePositions(
   hasClones: boolean,
 ): Record<string, { x: number; y: number }> {
   const positions: Record<string, { x: number; y: number }> = { root: { x: 0, y: 0 } };
-  const pillX = 198;
+  const pillX = 262;
   const branchCount = Math.max(1, branches.length);
-  let cursorX = 470;
+  let cursorX = 520;
 
   branches.forEach((branch, index) => {
     const items = twists.filter((app) => app.branch === branch);
