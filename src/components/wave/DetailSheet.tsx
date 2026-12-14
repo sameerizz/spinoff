@@ -60,7 +60,9 @@ function HealthStrip({ app }: { app: AppEntry }) {
     <div>
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-stone-soft">Is it alive?</span>
-        <span className="font-mono text-[10px] tabular text-stone-soft">checked {agoLabel(app.lastCheckedAt)}</span>
+        <span className="font-mono text-[10px] tabular text-stone-soft">
+          {app.lastCheckedAt ? `checked ${agoLabel(app.lastCheckedAt)}` : "no checks yet"}
+        </span>
       </div>
       <div className="mt-2 flex items-center gap-[3px]">
         {Array.from({ length: placeholders }).map((_, index) => (
@@ -242,7 +244,7 @@ function DetailBody({
             <a className="underline decoration-[rgba(0,0,0,0.2)] underline-offset-2" href={app.sourceUrl} target="_blank" rel="noreferrer noopener">
               {new URL(app.sourceUrl).hostname}
             </a>
-            . Checked {agoLabel(app.lastCheckedAt)}.
+            {app.lastCheckedAt ? ` Checked ${agoLabel(app.lastCheckedAt)}.` : ""}
           </p>
         ) : null}
       </div>
