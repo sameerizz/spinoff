@@ -7,24 +7,77 @@ import { list, put } from "@vercel/blob";
  *
  * The whole app reads and writes JSON documents, so the backend is a detail:
  *
- *   BLOB_READ_WRITE_TOKEN set -> Vercel Blob (default in production)
+ *   BLOB_READ_WRITE_TOKEN set -> Vercel Blob
+ *   GITHUB_STORE_TOKEN set    -> a store branch in the repo (no provisioning)
  *   DATABASE_URL set          -> Postgres (drizzle schema in lib/db/schema.ts)
- *   neither                   -> local .data/ folder (development)
+ *   none of the above         -> local .data/ folder (development)
  *
  * Reads never throw: if a backend is unreachable the caller falls back to the
  * seed data that ships in the repo, so the site can never go dark because of a
  * storage hiccup.
+ *
+ * The GitHub backend exists so the app can persist writes on a plan where no
+ * Blob store or database is available yet: documents are committed to a
+ * separate branch, which keeps the main branch clean and stops every write from
+ * triggering a redeploy.
  */
 
 const PREFIX = "spinoff";
 const LOCAL_DIR = path.join(process.cwd(), ".data");
 
-export type Backend = "blob" | "postgres" | "file";
+export type Backend = "blob" | "github" | "postgres" | "file";
 
 export function storageBackend(): Backend {
   if (process.env.BLOB_READ_WRITE_TOKEN) return "blob";
+  if (process.env.GITHUB_STORE_TOKEN && process.env.GITHUB_STORE_REPO) return "github";
   if (process.env.DATABASE_URL) return "postgres";
   return "file";
+}
+
+const GH_API = "https://api.github.com";
+const GH_BRANCH = process.env.GITHUB_STORE_BRANCH ?? "store";
+const GH_REPO = process.env.GITHUB_STORE_REPO ?? "";
+
+function ghHeaders(): Record<string, string> {
+  return {
+    authorization: `Bearer ${process.env.GITHUB_STORE_TOKEN ?? ""}`,
+    accept: "application/vnd.github+json",
+    "user-agent": "spinoff-store",
+    "content-type": "application/json",
+  };
+}
+
+async function ghRead<T>(key: string): Promise<T | null> {
+  const path = `.data/${key}.json`;
+  const res = await fetch(
+    `${GH_API}/repos/${GH_REPO}/contents/${path}?ref=${GH_BRANCH}`,
+    { headers: ghHeaders(), cache: "no-store" },
+  );
+  if (!res.ok) return null;
+  const body = (await res.json()) as { content?: string };
+  if (!body.content) return null;
+  const decoded = Buffer.from(body.content, "base64").toString("utf8");
+  return JSON.parse(decoded) as T;
+}
+
+async function ghWrite<T>(key: string, value: T): Promise<void> {
+  const path = `.data/${key}.json`;
+  const current = await fetch(
+    `${GH_API}/repos/${GH_REPO}/contents/${path}?ref=${GH_BRANCH}`,
+    { headers: ghHeaders(), cache: "no-store" },
+  );
+  const sha = current.ok ? ((await current.json()) as { sha?: string }).sha : undefined;
+  const res = await fetch(`${GH_API}/repos/${GH_REPO}/contents/${path}`, {
+    method: "PUT",
+    headers: ghHeaders(),
+    body: JSON.stringify({
+      message: `store: ${key}`,
+      branch: GH_BRANCH,
+      content: Buffer.from(JSON.stringify(value, null, 2)).toString("base64"),
+      ...(sha ? { sha } : {}),
+    }),
+  });
+  if (!res.ok) throw new Error(`github store write failed: ${res.status} ${await res.text()}`);
 }
 
 async function readBlob<T>(key: string): Promise<T | null> {
@@ -89,6 +142,8 @@ export async function readDoc<T>(key: string): Promise<T | null> {
     switch (storageBackend()) {
       case "blob":
         return await readBlob<T>(key);
+      case "github":
+        return await ghRead<T>(key);
       case "postgres":
         return await readPostgres<T>(key);
       default:
@@ -105,6 +160,9 @@ export async function writeDoc<T>(key: string, value: T): Promise<boolean> {
     switch (storageBackend()) {
       case "blob":
         await writeBlob(key, value);
+        return true;
+      case "github":
+        await ghWrite(key, value);
         return true;
       case "postgres":
         await writePostgres(key, value);
