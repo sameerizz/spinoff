@@ -1,3 +1,8 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "store": false
+    }
+  },
   "crons": [{ "path": "/api/cron/check-alive", "schedule": "0 6 * * *" }]
 }

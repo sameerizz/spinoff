@@ -28,8 +28,13 @@ The app reads and writes JSON documents through one adapter in `src/lib/store.ts
 | Environment | Backend |
 | --- | --- |
 | `BLOB_READ_WRITE_TOKEN` set | Vercel Blob |
+| `GITHUB_STORE_TOKEN` + `GITHUB_STORE_REPO` set | a `store` branch in the repo |
 | `DATABASE_URL` set | Postgres (`store_docs` table, drizzle schema in `src/lib/db/schema.ts`) |
-| neither | local `.data/` folder |
+| none of the above | local `.data/` folder |
+
+The GitHub backend is the zero-provisioning option: each write commits one JSON document to a
+separate branch, so nothing redeploys and the main branch stays clean. `vercel.json` disables
+deployments for that branch.
 
 To move to Postgres, point `DATABASE_URL` at a database and run
 `psql $DATABASE_URL -f drizzle/0000_store_docs.sql`. Nothing else changes.
@@ -40,9 +45,13 @@ Reads never throw: if storage is unreachable the site falls back to the seed dat
 ## Environment
 
 ```
-ADMIN_SECRET      passcode for /admin
-CRON_SECRET       bearer token for /api/cron/check-alive
-DATABASE_URL      optional, switches storage to Postgres
+ADMIN_SECRET          passcode for /admin
+CRON_SECRET           bearer token for /api/cron/check-alive
+BLOB_READ_WRITE_TOKEN optional, Vercel Blob storage
+GITHUB_STORE_TOKEN    optional, repo-backed storage (contents:write on this repo)
+GITHUB_STORE_REPO     owner/name for the repo-backed store
+GITHUB_STORE_BRANCH   defaults to store
+DATABASE_URL          optional, switches storage to Postgres
 NEXT_PUBLIC_SITE_URL  canonical URL used in share links
 ```
 
