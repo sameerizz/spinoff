@@ -53,6 +53,15 @@ export async function addVouch(
   return { count: persisted ? next : current[appId] ?? 0, persisted };
 }
 
+/** Set the stored vouch delta for one app. Admin-only, used to correct a count. */
+export async function setVouchDelta(slug: string, appId: string, delta: number): Promise<boolean> {
+  const key = vouchesKey(slug);
+  const current = (await readDoc<Record<string, number>>(key)) ?? {};
+  if (delta <= 0) delete current[appId];
+  else current[appId] = delta;
+  return writeDoc(key, current);
+}
+
 export async function getSubmissions(): Promise<Submission[]> {
   return (await readDoc<Submission[]>(SUBS_KEY)) ?? [];
 }

@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json().catch(() => ({}))) as {
-    action?: "approve" | "reject";
+    action?: "approve" | "reject" | "delete";
     id?: string;
     badge?: CuratorBadge;
     twist?: string;
@@ -31,6 +31,11 @@ export async function POST(request: Request) {
   const submissions = await getSubmissions();
   const submission = submissions.find((item) => item.id === body.id);
   if (!submission) return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 });
+
+  if (body.action === "delete") {
+    await saveSubmissions(submissions.filter((item) => item.id !== body.id));
+    return NextResponse.json({ ok: true, deleted: true });
+  }
 
   if (body.action === "reject") {
     submission.status = "rejected";

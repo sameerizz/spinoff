@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, isAdmin } from "@/lib/auth";
-import { getAllWaves, saveWave } from "@/lib/waves";
+import { getAllWaves, saveWave, setVouchDelta } from "@/lib/waves";
 import { safeUrl } from "@/lib/metadata";
 import type { AppEntry, BranchKey, CuratorBadge } from "@/lib/types";
 
@@ -83,6 +83,7 @@ export async function PATCH(request: Request) {
     appId?: string;
     twist?: string;
     badge?: CuratorBadge;
+    vouches?: number;
   };
   const waves = await getAllWaves();
   const wave = waves.find((item) => item.slug === body.waveSlug) ?? waves[0];
@@ -92,6 +93,7 @@ export async function PATCH(request: Request) {
   if (!app) return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 });
   if (typeof body.twist === "string" && body.twist.trim()) app.twist = body.twist.trim().slice(0, 160);
   if (body.badge && BADGES.includes(body.badge)) app.badge = body.badge;
+  if (typeof body.vouches === "number") await setVouchDelta(wave.slug, app.id, body.vouches - app.vouches);
 
   const saved = await saveWave(wave);
   return NextResponse.json({ ok: saved });
