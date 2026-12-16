@@ -37,11 +37,28 @@ export function WaveClient({
   const [submitOpen, setSubmitOpen] = useState(false);
   const [vouched, setVouched] = useState<Set<string>>(new Set());
   const [delta, setDelta] = useState<Record<string, number>>({});
+  const [remoteCounts, setRemoteCounts] = useState<Record<string, number>>({});
 
   // Phones land on the list: it is the readable one at that width.
   useEffect(() => {
     if (!viewTouched && window.matchMedia("(max-width: 767px)").matches) setView("list");
   }, [viewTouched]);
+
+  // Counts come from the route handler after paint: the Durable Object binding
+  // is reliable there, and a wrong number is worse than one that settles late.
+  useEffect(() => {
+    let alive = true;
+    fetch(`/api/vouches?slug=${encodeURIComponent(wave.slug)}`)
+      .then((res) => res.json())
+      .then((data: { counts?: Record<string, number> }) => {
+        if (!alive || !data.counts) return;
+        setRemoteCounts(data.counts);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [wave.slug]);
 
   useEffect(() => {
     try {
@@ -62,10 +79,11 @@ export function WaveClient({
 
   const apps = useMemo(
     () =>
-      wave.apps.map((app) =>
-        delta[app.id] ? { ...app, vouches: app.vouches + delta[app.id]! } : app,
-      ),
-    [wave.apps, delta],
+      wave.apps.map((app) => {
+        const base = remoteCounts[app.id] ?? app.vouches;
+        return { ...app, vouches: delta[app.id] ? base + delta[app.id]! : base };
+      }),
+    [wave.apps, delta, remoteCounts],
   );
 
   const matches = useCallback(
@@ -124,7 +142,14 @@ export function WaveClient({
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ slug: wave.slug, appId: id }),
-      }).catch(() => undefined);
+      })
+        .then((res) => res.json())
+        .then((data: { ok?: boolean; count?: number }) => {
+          if (data.ok && typeof data.count === "number") {
+            setRemoteCounts((prev) => ({ ...prev, [id]: data.count! - (delta[id] ?? 0) }));
+          }
+        })
+        .catch(() => undefined);
       toast("Vouched. Good taste", {
         icon: <Icons.Flame size={14} strokeWidth={STROKE} absoluteStrokeWidth />,
       });
