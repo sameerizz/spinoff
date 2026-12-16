@@ -1,4 +1,5 @@
 import { seedWaves } from "@/lib/data/wave-01";
+import { allVouches, clearVouch, incrementVouch } from "@/lib/d1";
 import { readDoc, writeDoc } from "@/lib/store";
 import type { AppEntry, Submission, Wave } from "@/lib/types";
 
@@ -23,7 +24,11 @@ export async function getWave(slug: string): Promise<Wave | null> {
 }
 
 async function withVouches(wave: Wave): Promise<Wave> {
-  const extra = (await readDoc<Record<string, number>>(vouchesKey(wave.slug))) ?? {};
+  // D1 first: one consistent row per app. KV deltas remain as a fallback for
+  // environments without the binding.
+  const d1 = await allVouches(wave.slug);
+  const extra =
+    d1 ?? ((await readDoc<Record<string, number>>(vouchesKey(wave.slug))) ?? {});
   const apply = (app: AppEntry): AppEntry =>
     extra[app.id] ? { ...app, vouches: app.vouches + extra[app.id]! } : app;
   return { ...wave, original: apply(wave.original), apps: wave.apps.map(apply) };
@@ -45,6 +50,14 @@ export async function addVouch(
   slug: string,
   appId: string,
 ): Promise<{ count: number; persisted: boolean }> {
+  const increment = await incrementVouch(slug, appId);
+  if (increment !== null) {
+    const seedApp = seedWaves
+      .find((wave) => wave.slug === slug)
+      ?.apps.find((app) => app.id === appId);
+    return { count: (seedApp?.vouches ?? 0) + increment, persisted: true };
+  }
+
   const key = vouchesKey(slug);
   const current = (await readDoc<Record<string, number>>(key)) ?? {};
   const next = (current[appId] ?? 0) + 1;
@@ -53,13 +66,18 @@ export async function addVouch(
   return { count: persisted ? next : current[appId] ?? 0, persisted };
 }
 
-/** Set the stored vouch delta for one app. Admin-only, used to correct a count. */
+/**
+ * Drop every stored vouch for one app so the seed count comes back. Works on
+ * both backends: D1 row deleted, and any legacy KV delta removed.
+ */
 export async function setVouchDelta(slug: string, appId: string, delta: number): Promise<boolean> {
   const key = vouchesKey(slug);
   const current = (await readDoc<Record<string, number>>(key)) ?? {};
   if (delta <= 0) delete current[appId];
   else current[appId] = delta;
-  return writeDoc(key, current);
+  await writeDoc(key, current);
+  if (delta <= 0) await clearVouch(slug, appId);
+  return true;
 }
 
 export async function getSubmissions(): Promise<Submission[]> {
