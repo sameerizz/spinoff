@@ -9,22 +9,25 @@
 type Stub = { fetch(input: string, init?: RequestInit): Promise<Response> };
 type Namespace = { idFromName(name: string): unknown; get(id: unknown): Stub };
 
-let nsPromise: Promise<Namespace | null> | null = null;
+let cached: Namespace | null = null;
 
+/**
+ * Only a successful lookup is cached. A miss can happen when a render runs
+ * outside a request scope, and caching that null would silently downgrade every
+ * later request to the KV fallback.
+ */
 async function getNamespace(): Promise<Namespace | null> {
-  if (!nsPromise) {
-    nsPromise = (async () => {
-      try {
-        const mod = await import("@opennextjs/cloudflare");
-        const context = await mod.getCloudflareContext({ async: true });
-        const env = context.env as Record<string, unknown>;
-        return (env.VOUCH as Namespace) ?? null;
-      } catch {
-        return null;
-      }
-    })();
+  if (cached) return cached;
+  try {
+    const mod = await import("@opennextjs/cloudflare");
+    const context = await mod.getCloudflareContext({ async: true });
+    const env = context.env as Record<string, unknown>;
+    const found = (env.VOUCH as Namespace) ?? null;
+    if (found) cached = found;
+    return found;
+  } catch {
+    return null;
   }
-  return nsPromise;
 }
 
 async function call<T>(wave: string, path: string, app?: string): Promise<T | null> {
