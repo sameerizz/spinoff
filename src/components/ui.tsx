@@ -192,7 +192,10 @@ export function VouchButton({
           fill={active ? "rgba(184,70,29,0.18)" : "transparent"}
         />
       </motion.span>
-      <RollingNumber value={count} />
+      {/*
+        The number stays hidden until the counter is provably exact. A vouch that
+        miscounts is worse than a vouch with no tally: the tap still records.
+      */}
       <AnimatePresence>
         {burstKey > 0 ? (
           <motion.span
