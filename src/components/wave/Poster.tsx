@@ -94,6 +94,7 @@ export function Poster({
           >
             <div
               ref={posterRef}
+              data-poster
               className="rounded-[18px] bg-[#FAF9F6] p-6"
               style={{ boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.07), 0 30px 60px -30px rgba(20,20,19,0.25)" }}
             >

@@ -67,6 +67,8 @@ const RootCard = memo(function RootCard({ data }: NodeProps<RootNode>) {
       className="group h-full w-full cursor-pointer"
       style={{ opacity: dimmed ? 0.45 : 1, transition: "opacity 220ms cubic-bezier(0.22,1,0.36,1)" }}
     >
+      <Handle type="target" position={Position.Left} className="!h-0 !w-0 !min-h-0 !min-w-0 !border-0 !bg-transparent" />
+      <Handle type="source" position={Position.Right} className="!h-0 !w-0 !min-h-0 !min-w-0 !border-0 !bg-transparent" />
       <motion.div
         whileHover={{ y: -3 }}
         transition={spring}
@@ -130,6 +132,8 @@ const AppCard = memo(function AppCard({ data }: NodeProps<AppNode>) {
       className="h-full w-full cursor-pointer"
       style={{ opacity: dimmed ? 0.45 : 1, transition: "opacity 220ms cubic-bezier(0.22,1,0.36,1)" }}
     >
+      <Handle type="target" position={Position.Left} className="!h-0 !w-0 !min-h-0 !min-w-0 !border-0 !bg-transparent" />
+      <Handle type="source" position={Position.Right} className="!h-0 !w-0 !min-h-0 !min-w-0 !border-0 !bg-transparent" />
       <motion.div
         whileHover={{ y: -2.5 }}
         transition={spring}
@@ -182,6 +186,8 @@ const BranchPill = memo(function BranchPill({ data }: NodeProps<BranchNode>) {
       className="flex h-full w-full items-center"
       style={{ opacity: dimmed ? 0.45 : 1, transition: "opacity 220ms ease" }}
     >
+      <Handle type="target" position={Position.Left} className="!h-0 !w-0 !min-h-0 !min-w-0 !border-0 !bg-transparent" />
+      <Handle type="source" position={Position.Right} className="!h-0 !w-0 !min-h-0 !min-w-0 !border-0 !bg-transparent" />
       <span
         className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[12px] font-bold tracking-[-0.01em]"
         style={{ color: t.ink, boxShadow: `inset 0 0 0 1px ${t.ring}, 0 2px 6px -2px rgba(20,20,19,0.1)` }}
@@ -206,6 +212,7 @@ const ClonePile = memo(function ClonePile({ data }: NodeProps<CloneNode>) {
       className="h-full w-full"
       style={{ opacity: dimmed ? 0.45 : 1, transition: "opacity 220ms ease" }}
     >
+      <Handle type="target" position={Position.Left} className="!h-0 !w-0 !min-h-0 !min-w-0 !border-0 !bg-transparent" />
       <motion.button
         type="button"
         onClick={onOpenClones}
@@ -373,7 +380,7 @@ export function MapView({ wave, handlers }: { wave: Wave; handlers: MapHandlers 
         id: `e-${index}`,
         source: edge.source,
         target: edge.target,
-        type: "bezier",
+        type: "default",
         animated: false,
         style: {
           stroke: onPath ? tone.ink : "rgba(20,20,19,0.13)",
@@ -399,7 +406,6 @@ export function MapView({ wave, handlers }: { wave: Wave; handlers: MapHandlers 
         maxZoom={1.6}
         nodesDraggable={false}
         nodesConnectable={false}
-        elementsSelectable={false}
         panOnScroll
         zoomOnDoubleClick={false}
         proOptions={{ hideAttribution: true }}
