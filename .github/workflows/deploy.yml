@@ -1,0 +1,79 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Resolve Cloudflare account
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not set in repo secrets"
+            exit 1
+          fi
+          ACCOUNT=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id // empty')
+          if [ -z "$ACCOUNT" ]; then
+            echo "::error::The token cannot read accounts. It needs Account Settings Read."
+            exit 1
+          fi
+          echo "CLOUDFLARE_ACCOUNT_ID=$ACCOUNT" >> "$GITHUB_ENV"
+          echo "Using account $ACCOUNT"
+
+      - name: Ensure KV namespace
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          LIST=$(npx --yes wrangler@4 kv namespace list 2>/dev/null || echo '[]')
+          ID=$(echo "$LIST" | jq -r 'if type=="array" then (.[] | select(.title=="spinoff-store") | .id) else empty end' | head -1)
+          if [ -z "$ID" ]; then
+            echo "Creating spinoff-store namespace"
+            ID=$(npx --yes wrangler@4 kv namespace create spinoff-store --json | jq -r '.id')
+          fi
+          echo "KV namespace: $ID"
+          jq --arg id "$ID" '.kv_namespaces[0].id = $id' wrangler.jsonc > wrangler.tmp && mv wrangler.tmp wrangler.jsonc
+
+      - name: Build with OpenNext
+        run: npx --yes @opennextjs/cloudflare build
+
+      - name: Push worker secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ADMIN_SECRET:-}" ]; then printf '%s' "$ADMIN_SECRET" | npx --yes wrangler@4 secret put ADMIN_SECRET; fi
+          if [ -n "${CRON_SECRET:-}" ]; then printf '%s' "$CRON_SECRET" | npx --yes wrangler@4 secret put CRON_SECRET; fi
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy --var NEXT_PUBLIC_SITE_URL:https://whofirst.workers.dev

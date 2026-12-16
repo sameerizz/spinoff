@@ -1,4 +1,3 @@
-import { promises as fs } from "node:fs";
 import path from "node:path";
 import { list, put } from "@vercel/blob";
 
@@ -25,7 +24,31 @@ import { list, put } from "@vercel/blob";
 const PREFIX = "spinoff";
 const LOCAL_DIR = path.join(process.cwd(), ".data");
 
-export type Backend = "blob" | "github" | "postgres" | "file";
+export type Backend = "kv" | "blob" | "github" | "postgres" | "file";
+
+type KvBinding = {
+  get(key: string, type?: "json" | "text"): Promise<unknown>;
+  put(key: string, value: string): Promise<void>;
+};
+
+let kvPromise: Promise<KvBinding | null> | null = null;
+
+/** The Workers KV binding, when this is running on Cloudflare. */
+async function getKv(): Promise<KvBinding | null> {
+  if (!kvPromise) {
+    kvPromise = (async () => {
+      try {
+        const mod = await import("@opennextjs/cloudflare");
+        const context = await mod.getCloudflareContext({ async: true });
+        const env = context.env as Record<string, unknown>;
+        return (env.SPINOFF_KV as KvBinding) ?? null;
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return kvPromise;
+}
 
 export function storageBackend(): Backend {
   if (process.env.BLOB_READ_WRITE_TOKEN) return "blob";
@@ -100,6 +123,8 @@ async function writeBlob<T>(key: string, value: T): Promise<void> {
 
 async function readFileDoc<T>(key: string): Promise<T | null> {
   try {
+    // Imported lazily: Workers has no filesystem, and this path is dev-only.
+    const { promises: fs } = await import("node:fs");
     const raw = await fs.readFile(path.join(LOCAL_DIR, `${key}.json`), "utf8");
     return JSON.parse(raw) as T;
   } catch {
@@ -108,6 +133,7 @@ async function readFileDoc<T>(key: string): Promise<T | null> {
 }
 
 async function writeFileDoc<T>(key: string, value: T): Promise<void> {
+  const { promises: fs } = await import("node:fs");
   await fs.mkdir(LOCAL_DIR, { recursive: true });
   await fs.writeFile(
     path.join(LOCAL_DIR, `${key}.json`),
@@ -139,6 +165,8 @@ async function writePostgres<T>(key: string, value: T): Promise<void> {
 
 export async function readDoc<T>(key: string): Promise<T | null> {
   try {
+    const kv = await getKv();
+    if (kv) return (await kv.get(key, "json")) as T | null;
     switch (storageBackend()) {
       case "blob":
         return await readBlob<T>(key);
@@ -157,6 +185,11 @@ export async function readDoc<T>(key: string): Promise<T | null> {
 
 export async function writeDoc<T>(key: string, value: T): Promise<boolean> {
   try {
+    const kv = await getKv();
+    if (kv) {
+      await kv.put(key, JSON.stringify(value));
+      return true;
+    }
     switch (storageBackend()) {
       case "blob":
         await writeBlob(key, value);

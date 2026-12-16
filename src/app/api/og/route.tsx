@@ -5,6 +5,10 @@ import { site } from "@/config/site";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+/**
+ * The share card. Satori (behind ImageResponse) only lays out elements that
+ * declare their display mode, so every container below is an explicit flex box.
+ */
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const slug = url.searchParams.get("wave");
@@ -14,19 +18,19 @@ export async function GET(request: Request) {
   const subject = wave?.subject ?? "TwoStrangers";
   const twists = wave ? wave.apps.filter((app) => app.badge !== "straight-copy").length : 0;
   const copies = wave ? wave.apps.filter((app) => app.badge === "straight-copy").length : 0;
-  const views = wave?.original.views
-    ? `${Math.round(wave.original.views / 1_000_000)}M views`
-    : "viral";
+  const views = wave?.original.views ? `${Math.round(wave.original.views / 1_000_000)}M views` : "viral";
+  const number = String(wave?.number ?? 1).padStart(2, "0");
+  const chips = ["1 Original", `${twists} Cool Twists`, `${copies} Straight Copies`, views];
 
   return new ImageResponse(
     (
       <div
         style={{
-          width: "1200px",
-          height: "630px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
+          width: "1200px",
+          height: "630px",
           background: "#FAF9F6",
           padding: "64px",
           fontFamily: "sans-serif",
@@ -34,20 +38,21 @@ export async function GET(request: Request) {
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{ width: "26px", height: "26px", borderRadius: "9px", background: "#141413" }} />
-            <div style={{ fontSize: "24px", fontWeight: 800, letterSpacing: "-1px", color: "#141413" }}>
+            <div style={{ display: "flex", width: "26px", height: "26px", borderRadius: "9px", background: "#141413" }} />
+            <div style={{ display: "flex", fontSize: "24px", fontWeight: 800, letterSpacing: "-1px", color: "#141413" }}>
               {site.name}
             </div>
           </div>
-          <div style={{ fontSize: "16px", color: "#6E6C65", letterSpacing: "2px" }}>
-            WAVE {String(wave?.number ?? 1).padStart(2, "0")}
-          </div>
+          <div style={{ display: "flex", fontSize: "16px", color: "#6E6C65", letterSpacing: "2px" }}>WAVE {number}</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: "26px", color: "#6E6C65", marginBottom: "14px" }}>{subject} went viral.</div>
+          <div style={{ display: "flex", fontSize: "26px", color: "#6E6C65", marginBottom: "14px" }}>
+            {subject} went viral.
+          </div>
           <div
             style={{
+              display: "flex",
               fontSize: "76px",
               fontWeight: 800,
               letterSpacing: "-3.5px",
@@ -62,12 +67,7 @@ export async function GET(request: Request) {
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", gap: "10px" }}>
-            {[
-              `1 Original`,
-              `${twists} Cool Twists`,
-              `${copies} Straight Copies`,
-              views,
-            ].map((label) => (
+            {chips.map((label) => (
               <div
                 key={label}
                 style={{
@@ -85,7 +85,7 @@ export async function GET(request: Request) {
               </div>
             ))}
           </div>
-          <div style={{ fontSize: "17px", color: "#6E6C65" }}>
+          <div style={{ display: "flex", fontSize: "17px", color: "#6E6C65" }}>
             {site.credit.label} {site.credit.handle}
           </div>
         </div>

@@ -20,9 +20,13 @@ export function LoginForm({ configured }: { configured: boolean }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ secret }),
       });
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
-        setError(data.error ?? "Wrong passcode");
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; message?: string };
+      if (data.error === "not_configured") {
+        setError(data.message ?? "Curation is not configured on this deployment yet.");
+        return;
+      }
+      if (!res.ok || data.ok === false) {
+        setError("That passcode didn't match");
         return;
       }
       router.refresh();

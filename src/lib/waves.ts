@@ -41,13 +41,16 @@ export async function saveWave(wave: Wave): Promise<boolean> {
   );
 }
 
-export async function addVouch(slug: string, appId: string): Promise<number> {
+export async function addVouch(
+  slug: string,
+  appId: string,
+): Promise<{ count: number; persisted: boolean }> {
   const key = vouchesKey(slug);
   const current = (await readDoc<Record<string, number>>(key)) ?? {};
   const next = (current[appId] ?? 0) + 1;
   current[appId] = next;
-  await writeDoc(key, current);
-  return next;
+  const persisted = await writeDoc(key, current);
+  return { count: persisted ? next : current[appId] ?? 0, persisted };
 }
 
 export async function getSubmissions(): Promise<Submission[]> {
