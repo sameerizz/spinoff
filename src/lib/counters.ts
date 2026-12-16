@@ -46,8 +46,19 @@ export async function incrementVouch(wave: string, app: string): Promise<number 
   return result?.count ?? null;
 }
 
-export async function allVouches(wave: string): Promise<Record<string, number> | null> {
-  return call<Record<string, number>>(wave, "/all");
+export async function allVouches(
+  wave: string,
+  ids: string[],
+): Promise<Record<string, number> | null> {
+  const ns = await getNamespace();
+  if (!ns) return null;
+  const stub = ns.get(ns.idFromName(wave));
+  const response = await stub.fetch("https://counter/counts", {
+    method: "POST",
+    body: JSON.stringify(ids),
+  });
+  if (!response.ok) return null;
+  return (await response.json()) as Record<string, number>;
 }
 
 export async function clearVouch(wave: string, app: string): Promise<boolean> {

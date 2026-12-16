@@ -42,9 +42,16 @@ export class VouchCounter {
       return Response.json({ count: next });
     }
 
-    if (url.pathname === "/all") {
-      const entries = await this.storage.list<number>();
-      return Response.json(Object.fromEntries(entries));
+    if (url.pathname === "/counts") {
+      // Ask for explicit ids: listing storage is the one call that behaves
+      // differently across storage backends, and the caller knows the ids.
+      const ids = (await request.json().catch(() => [])) as string[];
+      const counts: Record<string, number> = {};
+      for (const id of ids) {
+        const value = await this.storage.get<number>(id);
+        if (typeof value === "number") counts[id] = value;
+      }
+      return Response.json(counts);
     }
 
     if (url.pathname === "/clear") {

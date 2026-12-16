@@ -26,7 +26,7 @@ export async function getWave(slug: string): Promise<Wave | null> {
 async function withVouches(wave: Wave): Promise<Wave> {
   // D1 first: one consistent row per app. KV deltas remain as a fallback for
   // environments without the binding.
-  const d1 = await allVouches(wave.slug);
+  const d1 = await allVouches(wave.slug, [wave.original.id, ...wave.apps.map((app) => app.id)]);
   const extra =
     d1 ?? ((await readDoc<Record<string, number>>(vouchesKey(wave.slug))) ?? {});
   const apply = (app: AppEntry): AppEntry =>
