@@ -10,6 +10,52 @@ type Env = {
 
 type CronController = { cron: string; scheduledTime: number };
 
+type DoStorage = {
+  get<T>(key: string): Promise<T | undefined>;
+  put(key: string, value: number): Promise<void>;
+  delete(key: string): Promise<boolean>;
+  list<T>(): Promise<Map<string, T>>;
+};
+
+type DoState = { storage: DoStorage };
+
+/**
+ * One counter object per wave. Durable Objects handle requests for a given name
+ * one at a time, so concurrent vouches cannot clobber each other the way a KV
+ * read-modify-write does.
+ */
+export class VouchCounter {
+  private storage: DoStorage;
+
+  constructor(state: DoState) {
+    this.storage = state.storage;
+  }
+
+  async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+    const app = url.searchParams.get("app") ?? "";
+
+    if (url.pathname === "/increment") {
+      const current = (await this.storage.get<number>(app)) ?? 0;
+      const next = current + 1;
+      await this.storage.put(app, next);
+      return Response.json({ count: next });
+    }
+
+    if (url.pathname === "/all") {
+      const entries = await this.storage.list<number>();
+      return Response.json(Object.fromEntries(entries));
+    }
+
+    if (url.pathname === "/clear") {
+      await this.storage.delete(app);
+      return Response.json({ ok: true });
+    }
+
+    return new Response("not found", { status: 404 });
+  }
+}
+
 export default {
   fetch: handler.fetch,
   async scheduled(controller: CronController, env: Env, ctx: { waitUntil: (p: Promise<unknown>) => void }) {

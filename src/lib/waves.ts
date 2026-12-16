@@ -1,5 +1,5 @@
 import { seedWaves } from "@/lib/data/wave-01";
-import { allVouches, clearVouch, incrementVouch } from "@/lib/d1";
+import { allVouches, clearVouch, incrementVouch } from "@/lib/counters";
 import { readDoc, writeDoc } from "@/lib/store";
 import type { AppEntry, Submission, Wave } from "@/lib/types";
 

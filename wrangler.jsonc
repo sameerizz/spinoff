@@ -12,13 +12,10 @@
   "triggers": {
     "crons": ["*/30 * * * *"]
   },
-  "d1_databases": [
-    {
-      "binding": "SPINOFF_DB",
-      "database_name": "spinoff-counters",
-      "database_id": "REPLACED_AT_DEPLOY_TIME"
-    }
-  ],
+  "durable_objects": {
+    "bindings": [{ "name": "VOUCH", "class_name": "VouchCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VouchCounter"] }],
   "kv_namespaces": [
     {
       "binding": "SPINOFF_KV",
